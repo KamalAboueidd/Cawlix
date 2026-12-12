@@ -271,36 +271,27 @@ export default function LoginPage() {
           </p>
         </header>
 
-        {/* Instant Portfolio Demo Access (Works even when Supabase free-tier is paused) */}
-        <div
-          style={{
-            marginBottom: '16px',
-            padding: '12px',
-            borderRadius: '8px',
-            border: '1px solid rgba(62, 207, 142, 0.28)',
-            backgroundColor: 'rgba(62, 207, 142, 0.05)',
-          }}
-        >
+        {/* Instant Portfolio Demo Access */}
+        <div style={{ marginBottom: '14px', textAlign: 'center' }}>
           <button
             type="button"
             disabled={loading}
             onClick={handleDemoAccess}
             style={{
               width: '100%',
-              height: '40px',
-              border: '1px solid rgba(62, 207, 142, 0.45)',
+              height: '34px',
+              border: 'none',
               backgroundColor: '#3ECF8E',
               color: '#050505',
-              fontSize: '0.875rem',
+              fontSize: '0.8125rem',
               fontWeight: 600,
               borderRadius: '6px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: '8px',
               cursor: loading ? 'not-allowed' : 'pointer',
               opacity: loading ? 0.6 : 1,
-              transition: 'background-color 150ms ease, transform 150ms ease',
+              transition: 'background-color 150ms ease',
               fontFamily: "'Geist', sans-serif",
             }}
             onMouseEnter={(e) => {
@@ -310,19 +301,18 @@ export default function LoginPage() {
               if (!loading) e.currentTarget.style.backgroundColor = '#3ECF8E';
             }}
           >
-            <span>⚡ Launch Demo Console (No Account)</span>
+            Launch Demo Console
           </button>
           <p
             style={{
               fontSize: '0.6875rem',
-              color: '#A1A1AA',
-              margin: '8px 0 0 0',
-              textAlign: 'center',
-              lineHeight: 1.45,
+              color: '#EF4444',
+              margin: '6px 0 0 0',
+              lineHeight: 1.35,
               fontFamily: "'Geist', sans-serif",
             }}
           >
-            Portfolio preview mode — explores the full dashboard instantly even if the free-tier database is paused after inactivity.
+            DB pauses after 6 days idle — use Demo Mode.
           </p>
         </div>
 
