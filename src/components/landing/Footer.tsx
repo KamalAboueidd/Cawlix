@@ -17,7 +17,6 @@ const SOLUTIONS_LINKS = [
 
 const RESOURCES_LINKS = [
   { label: 'Live Telemetry Console', href: '/console' },
-  { label: 'Pricing Plans', href: '/pricing' },
   { label: 'Sign In / Demo Mode', href: '/login' },
 ];
 

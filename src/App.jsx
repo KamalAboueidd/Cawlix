@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { AuthProvider, ProtectedRoute, PublicOnlyRoute } from './context/AuthContext';
 import { LanguageProvider } from './context/LanguageContext';
 import LandingPage from './pages/LandingPage';
-import PricingPage from './pages/PricingPage';
 import TrueCostPage from './pages/engines/TrueCostPage';
 import GhostAuditorPage from './pages/engines/GhostAuditorPage';
 import LandedCostPage from './pages/engines/LandedCostPage';
@@ -34,10 +33,6 @@ function AppRoutes() {
   }, [route]);
 
   const cleanRoute = (route.length > 1 ? route.replace(/\/+$/, '') : route) || '/';
-
-  if (cleanRoute === '/pricing') {
-    return <PricingPage />;
-  }
 
   if (cleanRoute === '/engines/true-cost') {
     return <TrueCostPage />;

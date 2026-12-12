@@ -66,7 +66,6 @@ const SOLUTIONS_ITEMS: DropdownItem[] = [
 
 const DIRECT_LINKS = [
   { label: 'Network Coverage', href: '/network/coverage' },
-  { label: 'Pricing', href: '/pricing' },
 ];
 
 export default function Navbar() {
