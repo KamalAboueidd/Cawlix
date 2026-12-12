@@ -561,34 +561,32 @@ export default function VercelMobileShell({
                         width: '100%',
                         padding: '10px 12px',
                         borderRadius: '6px',
-                        backgroundColor: isActive ? '#161616' : 'transparent',
-                        border: isActive ? '1px solid #262626' : '1px solid transparent',
-                        color: isActive ? '#10B981' : '#A1A1AA',
+                        backgroundColor: 'transparent',
+                        border: 'none',
+                        color: isActive ? '#3ECF8E' : '#A1A1AA',
                         fontSize: '0.875rem',
                         fontWeight: isActive ? 500 : 400,
                         cursor: 'pointer',
                         textAlign: 'start',
-                        transition: 'all 120ms ease',
+                        transition: 'color 120ms ease',
                         fontFamily: isRtl ? "'Alexandria', sans-serif" : "'Geist', sans-serif",
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.color = '#10B981';
-                        e.currentTarget.style.backgroundColor = isActive ? '#161616' : '#111111';
+                        e.currentTarget.style.color = '#3ECF8E';
                         const iconSpan = e.currentTarget.querySelector('.route-icon-wrap');
                         if (iconSpan) {
-                          iconSpan.style.color = '#10B981';
+                          iconSpan.style.color = '#3ECF8E';
                           const svg = iconSpan.querySelector('svg');
-                          if (svg) svg.style.stroke = '#10B981';
+                          if (svg) svg.style.stroke = '#3ECF8E';
                         }
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.color = isActive ? '#10B981' : '#A1A1AA';
-                        e.currentTarget.style.backgroundColor = isActive ? '#161616' : 'transparent';
+                        e.currentTarget.style.color = isActive ? '#3ECF8E' : '#A1A1AA';
                         const iconSpan = e.currentTarget.querySelector('.route-icon-wrap');
                         if (iconSpan) {
-                          iconSpan.style.color = isActive ? '#10B981' : '#71717A';
+                          iconSpan.style.color = isActive ? '#3ECF8E' : '#71717A';
                           const svg = iconSpan.querySelector('svg');
-                          if (svg) svg.style.stroke = isActive ? '#10B981' : '#71717A';
+                          if (svg) svg.style.stroke = isActive ? '#3ECF8E' : '#71717A';
                         }
                       }}
                     >
@@ -596,7 +594,7 @@ export default function VercelMobileShell({
                         <span
                           className="route-icon-wrap"
                           style={{
-                            color: isActive ? '#10B981' : '#71717A',
+                            color: isActive ? '#3ECF8E' : '#71717A',
                             display: 'flex',
                             transition: 'color 120ms ease',
                           }}

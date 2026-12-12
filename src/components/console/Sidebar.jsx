@@ -241,31 +241,29 @@ export default function Sidebar({
                       width: '100%',
                       padding: '7px 10px',
                       borderRadius: '6px',
-                      backgroundColor: isActive ? '#161616' : 'transparent',
+                      backgroundColor: 'transparent',
                       border: 'none',
-                      color: isActive ? '#FFFFFF' : '#888888',
+                      color: isActive ? '#3ECF8E' : '#888888',
                       fontSize: '0.8125rem',
                       fontWeight: isActive ? 500 : 400,
                       cursor: 'pointer',
                       textAlign: 'start',
-                      transition: 'all 120ms ease',
+                      transition: 'color 120ms ease',
                       fontFamily: isRtl ? "'Cairo', 'Alexandria', sans-serif" : "'Geist', sans-serif",
                     }}
                     onMouseEnter={(e) => {
                       if (!isActive) {
-                        e.currentTarget.style.backgroundColor = '#0F0F0F';
-                        e.currentTarget.style.color = '#10B981';
+                        e.currentTarget.style.color = '#3ECF8E';
                         const iconSpan = e.currentTarget.querySelector('.sidebar-icon-wrap');
                         if (iconSpan) {
-                          iconSpan.style.color = '#10B981';
+                          iconSpan.style.color = '#3ECF8E';
                           const svg = iconSpan.querySelector('svg');
-                          if (svg) svg.style.stroke = '#10B981';
+                          if (svg) svg.style.stroke = '#3ECF8E';
                         }
                       }
                     }}
                     onMouseLeave={(e) => {
                       if (!isActive) {
-                        e.currentTarget.style.backgroundColor = 'transparent';
                         e.currentTarget.style.color = '#888888';
                         const iconSpan = e.currentTarget.querySelector('.sidebar-icon-wrap');
                         if (iconSpan) {
@@ -280,7 +278,7 @@ export default function Sidebar({
                       <span
                         className="sidebar-icon-wrap"
                         style={{
-                          color: isActive ? '#10B981' : '#777777',
+                          color: isActive ? '#3ECF8E' : '#777777',
                           display: 'flex',
                           transition: 'color 120ms ease',
                         }}
@@ -650,102 +648,6 @@ export default function Sidebar({
             >
               <span>{isRtl ? 'الصفحة الرئيسية' : 'Home Page'}</span>
               <Home size={14} />
-            </button>
-
-            {/* Changelog */}
-            <button
-              type="button"
-              onClick={() => {
-                window.location.href = '/changelog';
-              }}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '7px 10px',
-                borderRadius: '5px',
-                background: 'none',
-                border: 'none',
-                color: '#A1A1A1',
-                fontSize: '0.8125rem',
-                cursor: 'pointer',
-                textAlign: isRtl ? 'right' : 'left',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#141414';
-                e.currentTarget.style.color = '#EDEDED';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-                e.currentTarget.style.color = '#A1A1A1';
-              }}
-            >
-              <span>{isRtl ? 'سجل التحديثات' : 'Changelog'}</span>
-              <Edit3 size={14} />
-            </button>
-
-            {/* Help */}
-            <button
-              type="button"
-              onClick={() => {
-                window.location.href = '/docs';
-              }}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '7px 10px',
-                borderRadius: '5px',
-                background: 'none',
-                border: 'none',
-                color: '#A1A1A1',
-                fontSize: '0.8125rem',
-                cursor: 'pointer',
-                textAlign: isRtl ? 'right' : 'left',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#141414';
-                e.currentTarget.style.color = '#EDEDED';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-                e.currentTarget.style.color = '#A1A1A1';
-              }}
-            >
-              <span>{isRtl ? 'المساعدة والدعم' : 'Help & Support'}</span>
-              <HelpCircle size={14} />
-            </button>
-
-            {/* Docs */}
-            <button
-              type="button"
-              onClick={() => {
-                window.location.href = '/docs';
-              }}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '7px 10px',
-                borderRadius: '5px',
-                background: 'none',
-                border: 'none',
-                color: '#A1A1A1',
-                fontSize: '0.8125rem',
-                cursor: 'pointer',
-                textAlign: isRtl ? 'right' : 'left',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#141414';
-                e.currentTarget.style.color = '#EDEDED';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-                e.currentTarget.style.color = '#A1A1A1';
-              }}
-            >
-              <span>{isRtl ? 'دليل الاستخدام' : 'Documentation'}</span>
-              <BookOpen size={14} />
             </button>
 
             {/* Log Out */}

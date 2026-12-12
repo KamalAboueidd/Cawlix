@@ -16,11 +16,9 @@ const SOLUTIONS_LINKS = [
 ];
 
 const RESOURCES_LINKS = [
-  { label: 'Technical Documentation', href: '/docs' },
-  { label: 'API Reference', href: '/docs#endpoints' },
-  { label: 'White Friday Forensic Audit', href: '/blog/white-friday-fake-discounts' },
-  { label: 'Platform Changelog', href: '/changelog' },
+  { label: 'Live Telemetry Console', href: '/console' },
   { label: 'Pricing Plans', href: '/pricing' },
+  { label: 'Sign In / Demo Mode', href: '/login' },
 ];
 
 const LEGAL_LINKS = [
@@ -88,9 +86,9 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* 3. RESOURCES */}
+            {/* 3. PLATFORM */}
             <div className="col-nav">
-              <div className="col-header">RESOURCES</div>
+              <div className="col-header">PLATFORM</div>
               <ul className="col-list">
                 {RESOURCES_LINKS.map((link) => (
                   <li key={link.label}>

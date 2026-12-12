@@ -8,12 +8,8 @@ import GhostAuditorPage from './pages/engines/GhostAuditorPage';
 import LandedCostPage from './pages/engines/LandedCostPage';
 import AnomalyRadarPage from './pages/engines/AnomalyRadarPage';
 import CoveragePage from './pages/network/CoveragePage';
-import BlogIndexPage from './pages/blog/BlogIndexPage';
-import DocsPage from './pages/docs/DocsPage';
-import WhiteFridayFakeDiscountsPage from './pages/blog/WhiteFridayFakeDiscountsPage';
 import ConsumersPage from './pages/solutions/ConsumersPage';
 import MerchantsPage from './pages/solutions/MerchantsPage';
-import ChangelogPage from './pages/ChangelogPage';
 import NotFoundPage from './pages/NotFoundPage';
 import TrackerPage from './pages/TrackerPage';
 import ConsolePage from './pages/console/ConsolePage';
@@ -63,28 +59,12 @@ function AppRoutes() {
     return <CoveragePage />;
   }
 
-  if (cleanRoute === '/blog') {
-    return <BlogIndexPage />;
-  }
-
-  if (cleanRoute === '/blog/white-friday-fake-discounts') {
-    return <WhiteFridayFakeDiscountsPage />;
-  }
-
   if (cleanRoute === '/solutions/consumers' || cleanRoute === '/solutions/power-shoppers') {
     return <ConsumersPage />;
   }
 
   if (cleanRoute === '/solutions/merchants' || cleanRoute === '/solutions/retailers' || cleanRoute === '/solutions/arbitrage') {
     return <MerchantsPage />;
-  }
-
-  if (cleanRoute === '/changelog') {
-    return <ChangelogPage />;
-  }
-
-  if (cleanRoute === '/docs') {
-    return <DocsPage />;
   }
 
   if (cleanRoute === '/tracker') {
