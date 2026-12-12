@@ -2,10 +2,46 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import { supabase } from '../lib/supabaseClient';
 
+export const DEMO_SESSION_KEY = 'cawlix_demo_session';
+
+export function createDemoSession() {
+  return {
+    access_token: 'cawlix-portfolio-demo-token',
+    token_type: 'bearer',
+    is_demo: true,
+    user: {
+      id: 'demo-portfolio-reviewer',
+      email: 'demo@cawlix.app',
+      user_metadata: {
+        full_name: 'Portfolio Reviewer',
+        role: 'Demo Analyst',
+      },
+      app_metadata: {
+        provider: 'demo',
+        providers: ['demo'],
+      },
+      identities: [],
+    },
+  };
+}
+
+export function getDemoSession() {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage.getItem(DEMO_SESSION_KEY) === 'true') {
+      return createDemoSession();
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return null;
+}
+
 const AuthContext = createContext({
   session: null,
   user: null,
   loading: true,
+  isDemoMode: false,
+  enterDemoMode: () => {},
   signOut: async () => {},
 });
 
@@ -13,9 +49,22 @@ export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [isDemoMode, setIsDemoMode] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
+
+    // Immediate offline/portfolio Demo Mode check (works even if Supabase free-tier is paused)
+    const demoSession = getDemoSession();
+    if (demoSession) {
+      setSession(demoSession);
+      setUser(demoSession.user);
+      setIsDemoMode(true);
+      setLoading(false);
+      return () => {
+        isMounted = false;
+      };
+    }
 
     // Check active session on initial mount
     supabase.auth
@@ -27,6 +76,7 @@ export function AuthProvider({ children }) {
         }
         setSession(initialSession);
         setUser(initialSession?.user ?? null);
+        setIsDemoMode(false);
         setLoading(false);
       })
       .catch((err) => {
@@ -40,8 +90,10 @@ export function AuthProvider({ children }) {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, currentSession) => {
       if (!isMounted) return;
+      if (getDemoSession()) return;
       setSession(currentSession);
       setUser(currentSession?.user ?? null);
+      setIsDemoMode(false);
       setLoading(false);
     });
 
@@ -51,14 +103,36 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
-  const signOut = async () => {
+  const enterDemoMode = (redirectTo = '/console') => {
     try {
-      await supabase.auth.signOut();
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem(DEMO_SESSION_KEY, 'true');
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    const demoSession = createDemoSession();
+    setSession(demoSession);
+    setUser(demoSession.user);
+    setIsDemoMode(true);
+    setLoading(false);
+    if (typeof window !== 'undefined') {
+      window.location.href = redirectTo;
+    }
+  };
+
+  const signOut = async () => {
+    const wasDemo = Boolean(getDemoSession());
+    try {
+      if (!wasDemo) {
+        await supabase.auth.signOut();
+      }
     } catch (e) {
       console.error('Sign out error:', e);
     } finally {
       try {
         if (typeof window !== 'undefined') {
+          window.localStorage.removeItem(DEMO_SESSION_KEY);
           for (let i = window.localStorage.length - 1; i >= 0; i--) {
             const key = window.localStorage.key(i);
             if (key && (key.startsWith('sb-') || key.includes('supabase'))) {
@@ -72,6 +146,7 @@ export function AuthProvider({ children }) {
       }
       setSession(null);
       setUser(null);
+      setIsDemoMode(false);
       if (typeof window !== 'undefined') {
         window.location.replace('/login');
       }
@@ -79,7 +154,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ session, user, loading, signOut }}>
+    <AuthContext.Provider value={{ session, user, loading, isDemoMode, enterDemoMode, signOut }}>
       {children}
     </AuthContext.Provider>
   );
@@ -99,6 +174,7 @@ export function ProtectedRoute({ children }) {
   // Block Back/Forward Cache (BFCache) after sign out
   useEffect(() => {
     const handleBfCacheKill = async () => {
+      if (getDemoSession()) return;
       try {
         const { data } = await supabase.auth.getSession();
         if (!data?.session) {

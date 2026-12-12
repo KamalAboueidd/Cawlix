@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { supabase } from '../../lib/supabaseClient';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth, getDemoSession } from '../../context/AuthContext';
 import AddSkuModal from '../../components/console/AddSkuModal';
 import MultiPlatformIntelligence from '../../components/console/MultiPlatformIntelligence';
 import TelemetryControlDashboard from '../../components/console/TelemetryControlDashboard';
@@ -81,6 +81,7 @@ export default function ConsolePage() {
   // Hard BFCache / Browser Back button defense: redirect immediately if unauthenticated
   useEffect(() => {
     const enforceSessionBoundary = async () => {
+      if (getDemoSession()) return;
       try {
         const { data } = await supabase.auth.getSession();
         if (!data?.session) {
@@ -489,9 +490,19 @@ export default function ConsolePage() {
   // Live Supabase data hydration & Glitch Radar realtime channel
   useEffect(() => {
     let active = true;
+    const demoSession = getDemoSession();
 
     async function loadConsoleData() {
       setLoading(true);
+      if (demoSession) {
+        if (active) {
+          setUser(demoSession.user);
+          setTrackedItems(getFallbackItems());
+          setRealtimeConnected(true);
+          setLoading(false);
+        }
+        return;
+      }
       try {
         const { data: sessionData, error: sessionErr } = await supabase.auth.getSession();
         if (sessionErr || !sessionData?.session) {
@@ -578,6 +589,12 @@ export default function ConsolePage() {
     }
 
     loadConsoleData();
+
+    if (demoSession) {
+      return () => {
+        active = false;
+      };
+    }
 
     // Supabase Realtime Subscription for Glitch Radar
     const channel = supabase

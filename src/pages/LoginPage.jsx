@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabaseClient';
+import { useAuth, getDemoSession } from '../context/AuthContext';
 import cawlixLogo from '../assets/ICon.png';
 
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -12,6 +13,7 @@ const getReturnTo = () => {
 };
 
 export default function LoginPage() {
+  const { enterDemoMode } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [mode, setMode] = useState('password'); // 'password' | 'magic'
@@ -56,6 +58,10 @@ export default function LoginPage() {
   // Session Check & Auto-Redirect on page mount
   useEffect(() => {
     let active = true;
+    if (getDemoSession()) {
+      window.location.href = getReturnTo();
+      return;
+    }
     (async () => {
       try {
         const { data } = await supabase.auth.getSession();
@@ -70,6 +76,11 @@ export default function LoginPage() {
       active = false;
     };
   }, []);
+
+  const handleDemoAccess = () => {
+    if (loading) return;
+    enterDemoMode(getReturnTo());
+  };
 
   const handleGoogleAuth = async () => {
     if (loading) return;
@@ -86,7 +97,12 @@ export default function LoginPage() {
         setLoading(false);
       }
     } catch (err) {
-      setErrorMsg(err.message || 'Google authentication failed.');
+      const msg = err?.message || '';
+      if (msg.toLowerCase().includes('fetch') || msg.toLowerCase().includes('network')) {
+        setErrorMsg('Auth server is currently sleeping (free-tier inactivity). Use "Launch Demo Console" above for instant access.');
+      } else {
+        setErrorMsg(msg || 'Google authentication failed.');
+      }
       setLoading(false);
     }
   };
@@ -145,7 +161,12 @@ export default function LoginPage() {
         }
       }
     } catch (err) {
-      setErrorMsg(err.message || 'Authentication error.');
+      const msg = err?.message || '';
+      if (msg.toLowerCase().includes('fetch') || msg.toLowerCase().includes('network')) {
+        setErrorMsg('Auth server is currently sleeping (free-tier inactivity). Use "Launch Demo Console" above for instant access.');
+      } else {
+        setErrorMsg(msg || 'Authentication error.');
+      }
     } finally {
       setLoading(false);
     }
@@ -249,6 +270,61 @@ export default function LoginPage() {
             Enter your telemetry terminal and monitoring engine.
           </p>
         </header>
+
+        {/* Instant Portfolio Demo Access (Works even when Supabase free-tier is paused) */}
+        <div
+          style={{
+            marginBottom: '16px',
+            padding: '12px',
+            borderRadius: '8px',
+            border: '1px solid rgba(62, 207, 142, 0.28)',
+            backgroundColor: 'rgba(62, 207, 142, 0.05)',
+          }}
+        >
+          <button
+            type="button"
+            disabled={loading}
+            onClick={handleDemoAccess}
+            style={{
+              width: '100%',
+              height: '40px',
+              border: '1px solid rgba(62, 207, 142, 0.45)',
+              backgroundColor: '#3ECF8E',
+              color: '#050505',
+              fontSize: '0.875rem',
+              fontWeight: 600,
+              borderRadius: '6px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              cursor: loading ? 'not-allowed' : 'pointer',
+              opacity: loading ? 0.6 : 1,
+              transition: 'background-color 150ms ease, transform 150ms ease',
+              fontFamily: "'Geist', sans-serif",
+            }}
+            onMouseEnter={(e) => {
+              if (!loading) e.currentTarget.style.backgroundColor = '#34B27B';
+            }}
+            onMouseLeave={(e) => {
+              if (!loading) e.currentTarget.style.backgroundColor = '#3ECF8E';
+            }}
+          >
+            <span>⚡ Launch Demo Console (No Account)</span>
+          </button>
+          <p
+            style={{
+              fontSize: '0.6875rem',
+              color: '#A1A1AA',
+              margin: '8px 0 0 0',
+              textAlign: 'center',
+              lineHeight: 1.45,
+              fontFamily: "'Geist', sans-serif",
+            }}
+          >
+            Portfolio preview mode — explores the full dashboard instantly even if the free-tier database is paused after inactivity.
+          </p>
+        </div>
 
         {/* 1-Click Exclusive Google Provider */}
         <div>
